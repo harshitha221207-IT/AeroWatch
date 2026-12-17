@@ -1,8 +1,21 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #08131d;
+  --surface: #101f2b;
+  --surface-raised: #162936;
+  --surface-hover: #1c3340;
+
+  --foreground: #edf5f5;
+  --muted: #8da2ad;
+
+  --aviation-teal: #53dfcb;
+  --runway-amber: #f4b84f;
+  --signal-red: #ff6565;
+  --signal-green: #68d6a0;
+
+  --border: rgba(159, 190, 198, 0.13);
 }
 
 @theme inline {
@@ -12,15 +25,70 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+::selection {
+  background: rgba(83, 223, 203, 0.25);
+  color: #ffffff;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ops-grid {
+  background-image:
+    linear-gradient(rgba(83, 223, 203, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83, 223, 203, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.ops-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.ops-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.ops-mono {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #29434e transparent;
 }
